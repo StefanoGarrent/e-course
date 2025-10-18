@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas Profile Biodata</title>
+    <style>
+        /* --- Global Styling --- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #e9e9e9; /* Latar belakang abu-abu di luar konten */
+        }
+
+        /* Wrapper utama untuk layout terpusat */
+        .container {
+            width: 960px; /* Lebar standar untuk layout klasik */
+            margin: 20px auto; /* 20px atas/bawah, auto kiri/kanan (untuk ke tengah) */
+            background-color: #ffffff;
+            border: 1px solid #b0b0b0; /* Border luar utama */
+        }
+        
+        /* Utility class untuk box placeholder */
+        .placeholder {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #e0e0e0;
+            color: #777;
+            font-size: 1.5em;
+            font-family: 'Courier New', monospace;
+            box-sizing: border-box; /* Agar padding/border termasuk dalam ukuran */
+        }
+        
+        h2 {
+            font-size: 1.8em;
+            font-weight: normal;
+        }
+
+        /* --- 1.a: Section 1 Menu (Header) --- */
+        header {
+            display: flex;
+            justify-content: space-between; /* Brand di kiri, Nav di kanan */
+            align-items: center;
+            padding: 10px 20px;
+            border-bottom: 1px solid #b0b0b0;
+            font-size: 0.9em;
+        }
+
+        header .brand {
+            font-weight: bold;
+        }
+
+        header nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        header nav li {
+            margin-left: 15px;
+        }
+
+        header nav a {
+            text-decoration: none;
+            color: black; /* Tautan warna biru */
+        }
+        
+        /* --- 1.b: Section 2 Judul & Gambar --- */
+        #welcome {
+            display: flex;
+            align-items: flex-start; /* Teks dan gambar rata atas */
+            padding: 20px;
+            gap: 20px; /* Jarak antara teks dan gambar */
+            border-bottom: 1px solid #b0b0b0;
+        }
+
+        .welcome-text {
+            flex-basis: 50%; /* Kolom teks mengambil 40% */
+        }
+        
+        .welcome-text h2 {
+            margin-top: 0;
+        }
+
+        .welcome-image {
+            flex-basis: 50%; /* Kolom gambar mengambil 60% */
+        }
+        
+        .welcome-image .profileImg {
+            width: 100%;
+            aspect-ratio: 600 / 400; /* Menjaga rasio 600x400 */
+            object-fit: cover; /* Memastikan gambar mengisi area tanpa merusak rasio */
+            border: 1px solid #b0b0b0; /* Box gambar punya border sendiri */
+        }
+
+        /* .welcome-image .placeholder {
+            width: 100%;
+            aspect-ratio: 600 / 400; 
+            border: 1px solid #b0b0b0; 
+        } */
+        
+        /* --- 1.c & 1.e: Section 3 Biodata (Table 6 Box) --- */
+        #about {
+            padding: 20px;
+            border-bottom: 1px solid #b0b0b0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        /* 1.e: Menggunakan HTML Table */
+        table {
+            width: 100%;
+            font-size: 0.9em;
+            text-align: center;
+            border-spacing: 5px;
+        }
+
+        table td {
+            background-color: #f9f9f9;
+            border: 1px solid #b0b0b0; /* Border di setiap sel */
+            padding: 15px;
+            width: 33.33%; /* 3 kolom sama rata */
+            vertical-align: top;
+        }
+
+        table td strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        /* --- 1.d: Section 4 Portofolio --- */
+        #portfolio {
+            padding: 20px;
+        }
+
+        .portfolio-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px; /* Jarak antar item portofolio */
+        }
+
+        .portfolio-item {
+            flex: 1; /* 3 item berbagi lebar yang sama */
+            border: 1px solid #b0b0b0; /* Border di sekeliling item */
+            text-align: center;
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            aspect-ratio: 350 / 200; /* Menjaga rasio 350x200 */
+        }
+
+        .portfolio-item .placeholder {
+            width: 100%;
+            aspect-ratio: 350 / 200; /* Menjaga rasio 350x200 */
+            /* Tidak ada border di sini, karena .portfolio-item sudah punya */
+        }
+
+        .portfolio-item h3 {
+            font-size: 1.1em;
+            margin: 15px 0 5px 0;
+        }
+
+        .portfolio-item p {
+            font-size: 0.9em;
+            color: #666;
+            margin: 0 10px 15px 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="brand">Brand</div>
+            <nav>
+                <ul>
+                    <li><a href="#welcome">Header</a></li>
+                    <li><a href="#about">Biodata</a></li>
+                    <li><a href="#portfolio">Portofolio</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section id="welcome">
+            <div class="welcome-text">
+                <h2>Selamat Datang di Website Saya</h2>
+                <p>Ini adalah contoh biodata dengan dua kolom. Kolom kiri berisi teks seperti ini. Silakan ganti isinya.</p>
+                <button>Pelajari Lebih Lanjut</button>
+            </div>
+            <div class="welcome-image">
+                <img class="profileImg" src="profile.jpg" alt="Profile Picture">
+                <!-- <div class="placeholder">600 x 400</div> -->
+            </div>
+        </section>
+
+        <section id="about">
+            <h2 class="section-title">About Me</h2>
+            <p class="section-subtitle">A brief introduction about myself.</p>
+            
+            <table>
+                <tr>
+                    <td>
+                        <strong>Full Name</strong>
+                        <p>Stefano Garrent Khristiawan</p>
+                    </td>
+                    <td>
+                        <strong>Education</strong>
+                        <p>UPN "Veteran" Yogyakarta</p>
+                    </td>
+                    <td>
+                        <strong>Pekerjaan</strong>
+                        <p>Mahasiswa S1 Sistem Informasi</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <strong>Contact</strong>
+                        <p>ig : @s.garrent</p>
+                    </td>
+                    <td>
+                        <strong>Hobi</strong>
+                        <p>Drumer, Programming, Hiking</p>
+                    </td>
+                    <td>
+                        <strong>Alamat</strong>
+                        <p>Yogyakarta, Indonesia</p>
+                    </td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="portfolio">
+            <h2 class="section-title">Portofolio</h2>
+            
+            <div class="portfolio-container">
+                <div class="portfolio-item">
+                    <img src="porto1.png" alt="Website Admin Perpustakaan">
+                    <!-- <div class="placeholder">350 x 200</div> -->
+                    <h3>Website Admin Perpustakaan</h3>
+                    <p>Website ini berisi tentang sistem informasi untuk mengelola data perpustakaan.</p>
+                    <p>Website ini dirancang untuk memudahkan admin dalam mengelola data perpustakaan.</p>
+                </div>
+                <div class="portfolio-item">
+                    <img src="porto2.png" alt="Aplikasi Mobile Pemesanan Makanan">
+                    <!-- <div class="placeholder">350 x 200</div> -->
+                    <h3>Aplikasi Mobile Pemesanan Makanan</h3>
+                    <p>Aplikasi ini memungkinkan pengguna untuk memesan makanan secara online.</p>
+                    <p>Aplikasi ini dirancang untuk memudahkan pengguna dalam memilih dan memesan makanan.</p>
+                </div>
+                <div class="portfolio-item">
+                    <img src="porto3.png" alt="Website Dashboard User Perpustakaan">
+                    <!-- <div class="placeholder">350 x 200</div> -->
+                    <h3>Website Dashboard User Perpustakaan</h3>
+                    <p>Website ini berisi tentang user interface untuk sistem perpustakaan.</p>
+                    <p>Website ini dirancang untuk memudahkan user dalam mengakses informasi perpustakaan.</p>
+                </div>
+            </div>
+        </section>
+
+    </div> </body>
+</html>
